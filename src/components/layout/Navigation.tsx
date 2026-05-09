@@ -23,6 +23,7 @@ export const Navbar = () => {
           
           <div className="hidden md:flex items-center gap-8">
             <Link to="/about" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">About</Link>
+            <Link to="/contact" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Contact</Link>
             <Link to="/blog" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Blog</Link>
             <Link to="/builder" className="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 transition-all shadow-md hover:shadow-lg">Build My CV</Link>
           </div>
@@ -42,6 +43,7 @@ export const Navbar = () => {
             className="md:hidden bg-white border-b p-4 space-y-4"
           >
             <Link to="/about" onClick={() => setIsOpen(false)} className="block text-slate-600 font-medium">About</Link>
+            <Link to="/contact" onClick={() => setIsOpen(false)} className="block text-slate-600 font-medium">Contact</Link>
             <Link to="/blog" onClick={() => setIsOpen(false)} className="block text-slate-600 font-medium">Blog</Link>
             <Link to="/builder" onClick={() => setIsOpen(false)} className="block w-full text-center py-2 bg-blue-600 text-white rounded-lg font-bold">Build My CV</Link>
           </motion.div>
@@ -68,6 +70,7 @@ export const Footer = () => {
           <ul className="space-y-2 text-sm">
             <li><Link to="/builder" className="hover:text-white transition-colors">CV Builder</Link></li>
             <li><Link to="/about" className="hover:text-white transition-colors">About / Purchase</Link></li>
+            <li><Link to="/contact" className="hover:text-white transition-colors">Contact Support</Link></li>
             <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
           </ul>
         </div>

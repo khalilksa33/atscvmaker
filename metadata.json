@@ -1,6 +1,6 @@
 {
   "name": "ATS CV Pro",
-  "description": "Professional ATS-friendly CV creator with premium templates, real-time preview, and high-quality PDF export.",
+  "description": "Professional ATS-friendly CV creator with premium templates, real-time preview, high-quality PDF export, and PWA support for offline access.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

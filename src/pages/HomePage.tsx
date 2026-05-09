@@ -44,7 +44,7 @@ export const HomePage = () => {
             </h1>
             <p className="max-w-2xl mx-auto text-lg text-slate-600 mb-10 leading-relaxed">
               Build a professional, high-impact CV that recruiters love and ATS systems can actually read. 
-              Join 50,000+ candidates who used ATS CV PRO to get hired at top tech companies.
+              Now with <span className="text-blue-600 font-bold">PWA Offline Access</span> and AI optimization.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

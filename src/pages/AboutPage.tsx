@@ -17,7 +17,8 @@ import {
   Bot,
   CheckCircle2,
   ExternalLink,
-  ShoppingBag
+  ShoppingBag,
+  Sparkles
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
