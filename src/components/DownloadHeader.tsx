@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { CVData, TemplateId } from '../types';
 import { PDFDocument } from './PDFDocument';
 import { pdf } from '@react-pdf/renderer';
@@ -84,9 +85,9 @@ export const DownloadHeader: React.FC<DownloadHeaderProps> = ({ cvData, template
       </div>
 
       {/* Payment Modal */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {isModalOpen && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+          <AnimatePresence>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -179,25 +180,25 @@ export const DownloadHeader: React.FC<DownloadHeaderProps> = ({ cvData, template
                 </div>
               </div>
             </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+          </AnimatePresence>
+        </div>,
+        document.body
+      )}
 
-      <AnimatePresence>
-        {error && (
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-3 rounded-xl shadow-xl z-[200] flex items-center gap-3 font-bold"
-          >
-            <span>{error}</span>
-            <button onClick={() => setError(null)} className="p-1 hover:bg-white/20 rounded-full">
-              <X size={16} />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {error && createPortal(
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 50 }}
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-3 rounded-xl shadow-xl z-[9999] flex items-center gap-3 font-bold"
+        >
+          <span>{error}</span>
+          <button onClick={() => setError(null)} className="p-1 hover:bg-white/20 rounded-full">
+            <X size={16} />
+          </button>
+        </motion.div>,
+        document.body
+      )}
     </>
   );
 };
